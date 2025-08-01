@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema MAATE - Gestión de Aguas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+   
+   <div id="login-page" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#c8f0f4] to-[#e0f7ef] bg-fixed">
+    <div class="w-full max-w-md">
+        <div class="text-center mb-10">
+            <div class="relative mx-auto w-32 h-32 rounded-full bg-gradient-to-br from-[#00A98F] to-[#00BF6F] p-2 shadow-xl animate-pulse ring-4 ring-white">
+                <div class="w-full h-full bg-white rounded-full flex items-center justify-center overflow-hidden">
+                    <img src="https://sib.ambiente.gob.ec/assets/img/logos.png" alt="Agua" class="w-28 h-28 object-contain rounded-full shadow-md">
+                </div>
+            </div>
+            <h1 class="mt-4 text-4xl font-extrabold text-[#045c4c]">MAATE</h1>
+            <p class="text-[#045c4c] text-lg mt-2">Ministerio de Ambiente, Agua y Transición Ecológica</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-2xl p-8 border-t-4 border-[#00A98F]">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-800">Iniciar Sesión</h2>
+                <p class="text-gray-500 mt-1">Ingrese sus credenciales para continuar</p>
+            </div>
+
+            <form id="login-form">
+                <div class="mb-5">
+                    <label for="username" class="block text-sm font-semibold text-gray-700 mb-1">Usuario</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-gray-400"></i>
+                        </div>
+                        <input type="text" id="username" name="username" class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#00A98F] focus:border-transparent transition" placeholder="Ingrese su usuario">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Contraseña</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-400"></i>
+                        </div>
+                        <input type="password" id="password" name="password" class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#00A98F] focus:border-transparent transition" placeholder="Ingrese su contraseña">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 bg-gradient-to-r from-[#028174] to-[#00BF6F] text-white font-semibold rounded-lg shadow-lg hover:brightness-110 transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#028174]">
+                    Ingresar
+                </button>
+
+                <div class="text-center mt-6">
+                    <a href="#" class="text-sm text-[#028174] hover:underline">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="mt-8 text-center text-sm text-gray-500">
+            © 2025 <strong>MAATE</strong>. Todos los derechos reservados.
+        </div>
+    </div>
+</div>
+
+    <!-- Contenido principal (oculto inicialmente) -->
+    <div id="main-page" class="hidden min-h-screen flex flex-col">
+        <!-- Header -->
+      <header class="bg-gradient-to-r from-green-900 via-green-800 to-emerald-600 shadow-md">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo y nombre institucional -->
+            
+           <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-green-700 to-green-900 rounded-2xl shadow-lg">
+    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-xl ring-4 ring-white hover:scale-105 transition-transform duration-300">
+        <img src="https://sib.ambiente.gob.ec/assets/img/logos.png" alt="Agua" class="w-12 h-12 object-contain">
+    </div>
+    <div>
+        <h1 class="text-white text-2xl font-extrabold tracking-tight">MAATE</h1>
+        <p class="text-green-100 text-sm leading-snug max-w-xs">
+            Ministerio del Ambiente, Agua y Transición Ecológica
+        </p>
+    </div>
+</div>
+
+            <!-- Menú usuario -->
+            <div class="relative">
+                <button id="user-menu" class="flex items-center space-x-2 text-white focus:outline-none hover:text-gray-100">
+                    <span class="hidden md:block text-sm font-medium">Administrador</span>
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow">
+                        <i class="fas fa-user text-green-800 text-lg"></i>
+                    </div>
+                </button>
+                <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10">
+                    <div class="py-1">
+                        <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Salir
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col md:flex-row">
+            <!-- Sidebar -->
+            <div class="bg-gradient-to-b from-white to-gray-50 w-full md:w-72 shadow-lg md:h-full border-r border-gray-100">
+                <div class="p-4 border-b border-gray-100">
+                    <h3 class="text-lg font-semibold text-dark flex items-center">
+                        <i class="fas fa-bars text-primary mr-2"></i>
+                        Menú Principal
+                    </h3>
+                </div>
+                <nav class="p-4">
+                    <ul id="menu-items" class="space-y-2">
+                        <li>
+                           <a href="#" class="menu-item group menu-item-active" data-section="dashboard">
+                                <div class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-50 group-[.menu-item-active]:bg-primary-50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center mr-3">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <span class="font-medium">Inicio</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="menu-item group" data-section="new-auth">
+                                <div class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-50 group-[.menu-item-active]:bg-primary-50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center mr-3">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <span class="font-medium">Autorización Nueva</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="menu-item group" data-section="renovation">
+                                <div class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-50 group-[.menu-item-active]:bg-primary-50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mr-3">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </div>
+                                    <span class="font-medium">Renovación</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="menu-item group" data-section="water-transfer">
+                                <div class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-50 group-[.menu-item-active]:bg-primary-50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center mr-3">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </div>
+                                    <span class="font-medium">Transferencia</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="menu-item group" data-section="process-load">
+                                <div class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-50 group-[.menu-item-active]:bg-primary-50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center mr-3">
+                                        <i class="fas fa-upload"></i>
+                                    </div>
+                                    <span class="font-medium">Carga de Procesos</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="menu-item group" data-section="search-process">
+                                <div class="flex items-center px-4 py-3 rounded-lg hover:bg-gray-50 group-[.menu-item-active]:bg-primary-50 transition-all">
+                                    <div class="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center mr-3">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <span class="font-medium">Búsqueda de Proceso</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Content area -->
+            <div class="flex-1 bg-gray-50 p-4">
+                <div class="section-content" id="dashboard">
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6 border border-gray-100">
+                        <div class="flex flex-col md:flex-row items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl font-bold text-dark mb-2">Bienvenido al Sistema MAATE</h2>
+                                <p class="text-gray-600">Gestión de autorizaciones y usos de agua</p>
+                            </div>
+                            <div class="mt-4 md:mt-0">
+                                <div class="bg-green-50 border border-green-200 rounded-lg px-4 py-3 flex items-center">
+                                    <div class="bg-green-100 p-2 rounded-full mr-3">
+                                        <i class="fas fa-check-circle text-green-500"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-green-800">Sistema operativo</p>
+                                        <p class="text-xs text-green-600">Última conexión hoy</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-6">Acciones rápidas</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                        <!-- Nueva Autorización (Verde Medio) -->
+                        <a href="#" class="menu-item" data-section="new-auth" aria-label="Crear nueva autorización">
+                        <div class="bg-gradient-to-br from-green-100 to-white border border-green-200 rounded-2xl p-6 text-center shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group">
+                            <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-xl flex items-center justify-center mx-auto shadow group-hover:scale-110 transition-transform">
+                            <i class="fas fa-file-alt text-white text-2xl"></i>
+                            </div>
+                            <p class="mt-4 font-semibold text-gray-800 text-base group-hover:text-green-600">Nueva Autorización</p>
+                            <p class="text-sm text-gray-500 mt-1">Crear nueva solicitud</p>
+                        </div>
+                        </a>
+
+                            <!-- Solicitar Renovación -->
+                            <a href="#" class="menu-item" data-section="renovation">
+                            <div class="bg-gradient-to-br from-green-50 to-white border border-green-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer group">
+                                <div class="w-14 h-14 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center mx-auto shadow group-hover:scale-110 transition-transform">
+                                <i class="fas fa-sync-alt text-white text-2xl"></i>
+                                </div>
+                                <h4 class="mt-4 text-base font-semibold text-dark group-hover:text-green-600 transition-colors">Solicitar Renovación</h4>
+                                <p class="text-sm text-gray-500 mt-1">Renovar autorización</p>
+                            </div>
+                            </a>
+                            
+                            <!-- Transferencia -->
+                            <a href="#" class="menu-item" data-section="water-transfer">
+                            <div class="bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 cursor-pointer group">
+                                <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mx-auto shadow group-hover:scale-110 transition-transform">
+                                <i class="fas fa-exchange-alt text-white text-2xl"></i>
+                                </div>
+                                <h4 class="mt-4 text-base font-semibold text-dark group-hover:text-blue-600 transition-colors">Transferencia</h4>
+                                <p class="text-sm text-gray-500 mt-1">Transferir autorización</p>
+                            </div>
+                            </a>
+
+                        </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Reportes Recientes</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID Trámite</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Solicitante</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200" id="recent-tramites-body">
+                                        <!-- Aquí se cargarán dinámicamente los trámites recientes -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other sections (initially hidden) -->
+                <div class="section-content hidden" id="new-auth">
+                    <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
+                            <div>
+                                <h2 class="text-2xl font-bold text-dark flex items-center">
+                                    <i class="fas fa-file-alt text-primary mr-3"></i>
+                                    Autorización Nueva
+                                </h2>
+                                <p class="text-gray-500 ml-9">Complete los requisitos para solicitar una nueva autorización</p>
+                            </div>
+                
+                        </div>
+                        
+                        <!-- General Requirements -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 border-b pb-2">Requisitos Generales</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="req1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="req1">Solicitudes originales a computadora con nombres y apellidos completos del solicitante</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="req2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="req2">Nombre del cuerpo hídrico de donde captará el agua</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="req3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="req3">Caudal que necesita en litros por segundo y lugar de captación</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="req4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="req4">Correo electrónico para notificaciones</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="req5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="req5">Certificado de gravamen (Art. 108)</label>
+                                </div>
+                            </div>
+                        </div>
+                          
+                        <!-- Tabs for different authorization types -->
+                        <div class="mb-6">
+                            <div class="flex overflow-x-auto border-b">
+                                <button class="tab-button active px-4 py-2 font-medium" data-tab="human-consumption">Consumo Humano</button>
+                                <button class="tab-button px-4 py-2 font-medium" data-tab="watering">Riego</button>
+                                <button class="tab-button px-4 py-2 font-medium" data-tab="animal-watering">Abrevadero</button>
+                                <button class="tab-button px-4 py-2 font-medium" data-tab="works">Obras</button>
+                            </div>
+                        </div>
+
+                        <!-- Human Consumption Tab -->
+                        <div class="tab-content active" id="human-consumption-tab">
+                            <h3 class="text-lg font-semibold mb-4">Requisitos Consumo Humano</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6" id="human-consumption-reqs">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc1">Censo poblacional hecho a computadora</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc2">Nombres y apellidos completos de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc3">Número de cédula</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc4">Número de integrantes por familia</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc5">Lugar donde se encuentra la vivienda (sector/comunidad)</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc6" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc6">Firma de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="hc7" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="hc7">Cédula física de ciudadanía de integrantes</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Watering Tab -->
+                        <div class="tab-content hidden" id="watering-tab">
+                            <h3 class="text-lg font-semibold mb-4">Requisitos Riego</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wr1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wr1">Nombres y apellidos completos de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wr2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wr2">Número de cédula</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wr3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wr3">Área de riego en m² para cual solicita el agua</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wr4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wr4">Firma de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wr5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wr5">Cédula física de ciudadanía de integrantes</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Animal Watering Tab -->
+                        <div class="tab-content hidden" id="animal-watering-tab">
+                            <h3 class="text-lg font-semibold mb-4">Requisitos Abrevadero</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="aw1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="aw1">Nombres y apellidos completos de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="aw2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="aw2">Número de cédula</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="aw3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="aw3">Número de animales de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="aw4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="aw4">Firma de cada consumidor</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="aw5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="aw5">Cédula física de ciudadanía de integrantes</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Works Tab -->
+                        <div class="tab-content hidden" id="works-tab">
+                            <h3 class="text-lg font-semibold mb-4">Requisitos Obras</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo1">Solicitud</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo2">Diseños con planos de obras con firma del profesional</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo3">Memoria técnica descriptiva con firma de responsabilidad</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo4">Copia de resolución de uso de agua (si aplica)</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo5">Copia de nombramiento (si es junta)</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo6" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo6">Comprobante de pago por tarifas actualizado</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="wo7" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="wo7">Correo electrónico para notificaciones</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trámite Info -->
+
+                            <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Solicitante</label>
+                            <input type="text" id="new-auth-solicitante" class="w-full px-3 py-2 border rounded-lg" required>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4">Información del Trámite</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ID del Trámite</label>
+                                    <input type="text" id="tramite-id" class="w-full px-3 py-2 border rounded-lg" readonly value="">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Solicitud</label>
+                                    <input type="date" id="new-auth-date" class="w-full px-3 py-2 border rounded-lg" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                                    <select id="new-auth-status" class="w-full px-3 py-2 border rounded-lg">
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="En revisión">En revisión</option>
+                                        <option value="Aprobado">Aprobado</option>
+                                        <option value="Rechazado">Rechazado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- Observations -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Observaciones</h3>
+                            <textarea id="new-auth-observations" class="w-full px-3 py-2 border rounded-lg" rows="4" placeholder="Ingrese observaciones aquí..." maxlength="75"></textarea>
+                            <div id="new-auth-char-counter" class="char-counter">0/75</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-6 flex justify-end space-x-4">
+                            <button type="button" onclick="limpiarFormulario('new-auth')" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                <div class="flex items-center justify-center">
+                                    <i class="fas fa-trash mr-2 group-hover:animate-bounce"></i>
+                                    <span class="font-medium">Eliminar</span>
+                                </div>
+                            </button>
+                            <button type="button" onclick="guardarAutorizacion()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                <div class="flex items-center justify-center">
+                                    <i class="fas fa-save mr-2 group-hover:animate-bounce"></i>
+                                    <span class="font-medium">Guardar Trámite</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sección de Renovación -->
+                      <div class="section-content hidden" id="renovation">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-2xl font-bold text-dark mb-6">Renovación de Autorización</h2>
+           
+                        
+                        <!-- Requirements -->
+
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 border-b pb-2">Requisitos para Renovación</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="ren1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="ren1">Tres solicitudes originales a computadora con: Nombre del titular, cuerpo hídrico, indicar si sigue usando el agua en mismas condiciones, y correo electrónico</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="ren2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="ren2">Copia de resolución de autorización de uso del agua a renovar</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="ren3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="ren3">Para juntas: nombramiento y copia de personería jurídica</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="ren4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="ren4">Comprobante de pago de tarifa de uso de agua (factura o depósito)</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="ren5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="ren5">Para juntas de riego: padrón de consumidores y horario de riego con firmas</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="ren6" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="ren6">Cumplimiento de requisitos del Art. 108 de Recursos Hídricos</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trámite Info -->
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Solicitante</label>
+                            <input type="text" id="renovation-solicitante" class="w-full px-3 py-2 border rounded-lg" required>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4">Información del Trámite</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ID del Trámite</label>
+                                    <input type="text" id="renovation-id" class="w-full px-3 py-2 border rounded-lg" readonly value="">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ID de Autorización Original</label>
+                                    <input type="text" id="original-auth-id" class="w-full px-3 py-2 border rounded-lg" placeholder="Ingrese ID de autorización original">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Solicitud</label>
+                                    <input type="date" id="renovation-date" class="w-full px-3 py-2 border rounded-lg" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                                    <select id="renovation-status" class="w-full px-3 py-2 border rounded-lg">
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="En revisión">En revisión</option>
+                                        <option value="Aprobado">Aprobado</option>
+                                        <option value="Rechazado">Rechazado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Observations -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Observaciones</h3>
+                            <textarea id="renovation-observations" class="w-full px-3 py-2 border rounded-lg" rows="4" placeholder="Ingrese observaciones aquí..." maxlength="75"></textarea>
+                            <div id="renovation-char-counter" class="char-counter">0/75</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-6 flex justify-end space-x-4">
+                            <button type="button" onclick="limpiarFormulario('renovation')" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                <div class="flex items-center justify-center">
+                                    <i class="fas fa-trash mr-2 group-hover:animate-bounce"></i>
+                                    <span class="font-medium">Eliminar</span>
+                                </div>
+                            </button>
+                            <button type="button" onclick="guardarRenovacion()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                <div class="flex items-center justify-center">
+                                    <i class="fas fa-save mr-2 group-hover:animate-bounce"></i>
+                                    <span class="font-medium">Guardar Renovación</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sección de Transferencia -->
+              <div class="section-content hidden" id="water-transfer">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-2xl font-bold text-dark mb-6">Transferencia de Autorización</h2>
+                        
+                        <!-- Requirements -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 border-b pb-2">Requisitos para Transferencia</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra1" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra1">Tres solicitudes originales indicando motivos de transferencia</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra2" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra2">Nombre del anterior titular, número de proceso y fecha de resolución</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra3" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra3">Domicilio del anterior usuario y lugar de notificación</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra4" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra4">Transferencia de dominio del bien inmueble realizada en forma total</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra5" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra5">Indicar si se usará el recurso en mismas condiciones y objeto</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra6" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra6">Copia de autorización de uso del agua</label>
+                                </div>
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="tra7" class="mt-1 mr-2 h-5 w-5">
+                                    <label for="tra7">Pago por tarifa de agua actualizada (factura o comprobante)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trámite Info -->
+                        <!-- Nombre -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Solicitante</label>
+                            <input type="text" id="transfer-solicitante" class="w-full px-3 py-2 border rounded-lg" required>
+                        </div>
+                       <div class="mb-6">
+                            <h3 class="text-lg font-semibold mb-4">Información del Trámite</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ID del Trámite</label>
+                                    <input type="text" id="transfer-id" class="w-full px-3 py-2 border rounded-lg" readonly value="">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ID de Autorización Original</label>
+                                    <input type="text" id="original-transfer-id" class="w-full px-3 py-2 border rounded-lg" placeholder="Ingrese ID de autorización original">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Solicitud</label>
+                                    <input type="date" id="transfer-date" class="w-full px-3 py-2 border rounded-lg" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                                    <select id="transfer-status" class="w-full px-3 py-2 border rounded-lg">
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="En revisión">En revisión</option>
+                                        <option value="Aprobado">Aprobado</option>
+                                        <option value="Rechazado">Rechazado</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Observations -->
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Observaciones</h3>
+                            <textarea id="transfer-observations" class="w-full px-3 py-2 border rounded-lg" rows="4" placeholder="Ingrese observaciones aquí..." maxlength="75"></textarea>
+                            <div id="transfer-char-counter" class="char-counter">0/75</div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-6 flex justify-end space-x-4">
+                            <button type="button" onclick="limpiarFormulario('water-transfer')" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                <div class="flex items-center justify-center">
+                                    <i class="fas fa-trash mr-2 group-hover:animate-bounce"></i>
+                                    <span class="font-medium">Eliminar</span>
+                                </div>
+                            </button>
+                            <button type="button" onclick="guardarTransferencia()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                <div class="flex items-center justify-center">
+                                    <i class="fas fa-save mr-2 group-hover:animate-bounce"></i>
+                                    <span class="font-medium">Guardar Transferencia</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Nueva Sección: Carga de Procesos -->
+                <div class="section-content hidden" id="process-load">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-2xl font-bold text-dark mb-6">Carga de Procesos</h2>
+                        
+                        <!-- Formulario de Ingreso -->
+
+                        
+
+                        <div class="mb-8 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="text-lg font-semibold mb-4">Ingreso de Procesos</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+
+                                <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nombre del Solicitante</label>
+                            <input type="text" id="solicitante-carga" class="w-full px-3 py-2 border rounded-lg" required>
+                        </div>
+                        
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">ID del Trámite</label>
+                                    <input type="text" id="process-id" class="w-full px-3 py-2 border rounded-lg" placeholder="Ingrese ID del trámite">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Solicitud</label>
+                                    <input type="date" id="process-date" class="w-full px-3 py-2 border rounded-lg" value="${new Date().toISOString().split('T')[0]}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                                    <select id="process-status" class="w-full px-3 py-2 border rounded-lg">
+                                        <option value="Pendiente">Pendiente</option>
+                                        <option value="En revisión">En revisión</option>
+                                        <option value="Aprobado">Aprobado</option>
+                                        <option value="Rechazado">Rechazado</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Trámite</label>
+                                    <select id="process-type" class="w-full px-3 py-2 border rounded-lg">
+                                        <option value="new-auth">Autorización Nueva</option>
+                                        <option value="renovation">Renovación</option>
+                                        <option value="water-transfer">Transferencia</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Observaciones</label>
+                                <textarea id="process-observations" class="w-full px-3 py-2 border rounded-lg" rows="3" maxlength="75" placeholder="Ingrese observaciones aquí..."></textarea>
+                                <div id="process-char-counter" class="char-counter">0/75</div>
+                            </div>
+                            
+                            <div class="flex justify-end space-x-4">
+                                <button type="button" onclick="limpiarFormulario('process-load')" class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                    <div class="flex items-center justify-center">
+                                        <i class="fas fa-trash mr-2 group-hover:animate-bounce"></i>
+                                        <span class="font-medium">Limpiar</span>
+                                    </div>
+                                </button>
+                                <button onclick="guardarProcesoManual()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                    <div class="flex items-center justify-center">
+                                        <i class="fas fa-save mr-2 group-hover:animate-bounce"></i>
+                                        <span class="font-medium">Guardar Proceso</span>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+                
+                <!-- Sección de Búsqueda de Proceso -->
+                <div class="section-content hidden" id="search-process">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h2 class="text-2xl font-bold text-dark mb-6">Búsqueda de Proceso</h2>
+                        
+                        <!-- Buscador -->
+                        <div class="mb-8 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <div class="flex-1">
+                                    <label for="search-id" class="block text-sm font-medium text-gray-700 mb-1">ID del Proceso</label>
+                                    <div class="relative">
+                                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-search text-gray-400"></i>
+                                        </div>
+                                        <input type="text" id="search-id" class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition" placeholder="Ingrese ID del proceso">
+                                    </div>
+                                </div>
+                                <div class="flex items-end">
+                                    <button onclick="buscarProceso()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                        <div class="flex items-center justify-center">
+                                            <i class="fas fa-search mr-2 group-hover:animate-bounce"></i>
+                                            <span class="font-medium">Buscar</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resultados de búsqueda -->
+                        <div id="search-results" class="hidden">
+                            <h3 class="text-lg font-semibold mb-4">Resultados de la Búsqueda</h3>
+                            <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-500 mb-1">ID del Trámite</label>
+                                        <p id="result-id" class="font-medium"></p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-500 mb-1">Nombre del Solicitante</label>
+                                        <p id="result-solicitante" class="font-medium"></p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-500 mb-1">Tipo de Trámite</label>
+                                        <p id="result-type" class="font-medium"></p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-500 mb-1">Fecha de Solicitud</label>
+                                        <p id="result-date" class="font-medium"></p>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-500 mb-1">Estado</label>
+                                        <p id="result-status" class="font-medium"></p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-500 mb-1">Observaciones</label>
+                                    <p id="result-observations" class="font-medium"></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Edición de estado y observaciones -->
+                            <div class="bg-white p-6 rounded-lg border border-gray-200">
+                                <h4 class="text-md font-semibold mb-4">Editar Estado y Observaciones</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                                        <select id="edit-status" class="w-full px-3 py-2 border rounded-lg">
+                                            <option value="Pendiente">Pendiente</option>
+                                            <option value="En revisión">En revisión</option>
+                                            <option value="Aprobado">Aprobado</option>
+                                            <option value="Rechazado">Rechazado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Observaciones</label>
+                                    <textarea id="edit-observations" class="w-full px-3 py-2 border rounded-lg" rows="3" maxlength="75"></textarea>
+                                    <div id="edit-char-counter" class="char-counter">0/75</div>
+                                </div>
+                                <div class="flex justify-end">
+                                    <button onclick="actualizarProceso()" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group">
+                                        <div class="flex items-center justify-center">
+                                            <i class="fas fa-save mr-2 group-hover:animate-bounce"></i>
+                                            <span class="font-medium">Actualizar</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Listado de todos los procesos -->
+                        <div class="mt-8">
+                            <h3 class="text-lg font-semibold mb-4">Todos los Procesos</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                           <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID Trámite</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipo</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Solicitante</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fecha</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Estado</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Observaciones</th>
+                                                                </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200" id="all-tramites-body">
+                                        <!-- Aquí se cargarán dinámicamente todos los trámites -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+      let tramites = JSON.parse(localStorage.getItem('tramites')) || [];
+let currentTramiteId = null;
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Generar IDs
+    document.getElementById('tramite-id').value = generarIdTramite('new-auth');
+    document.getElementById('renovation-id').value = generarIdTramite('renovation');
+    document.getElementById('transfer-id').value = generarIdTramite('water-transfer');
+
+    // Inicializar datos
+    actualizarReportesRecientes();
+    cargarTodosLosTramites();
+    actualizarProcesosCargados();
+
+    configurarContadores();
+
+    // Contador de caracteres para observaciones
+    const processObservations = document.getElementById('process-observations');
+    const processCounter = document.getElementById('process-char-counter');
+
+    if (processObservations && processCounter) {
+        processCounter.textContent = `${processObservations.value.length}/75`;
+
+        processObservations.addEventListener('input', function () {
+            const length = this.value.length;
+            processCounter.textContent = `${length}/75`;
+
+            processCounter.classList.toggle('error', length >= 70);
+            processCounter.classList.toggle('warning', length >= 60 && length < 70);
+            if (length < 60) {
+                processCounter.classList.remove('warning', 'error');
+            }
+        });
+    }
+});
+
+function formatDateLocal(fechaStr) {
+    const [yyyy, mm, dd] = fechaStr.split("-");
+    return `${dd}/${mm}/${yyyy}`;
+}
+    // Contadores de caracteres
+   function configurarContadores() {
+    const textareas = [
+        {id: 'new-auth-observations', counter: 'new-auth-char-counter'},
+        {id: 'renovation-observations', counter: 'renovation-char-counter'},
+        {id: 'transfer-observations', counter: 'transfer-char-counter'},
+        {id: 'process-observations', counter: 'process-char-counter'},
+        {id: 'edit-observations', counter: 'edit-char-counter'}
+    ];
+
+    textareas.forEach(item => {
+        const textarea = document.getElementById(item.id);
+        const counter = document.getElementById(item.counter);
+
+        if (textarea && counter) {
+            // Actualizar contador inicial
+            counter.textContent = `${textarea.value.length}/75`;
+
+            // Evento input
+            textarea.addEventListener('input', function() {
+                const length = this.value.length;
+                counter.textContent = `${length}/75`;
+
+                // Cambiar clase según cantidad de caracteres
+                if (length >= 70) {
+                    counter.classList.add('error');
+                    counter.classList.remove('warning');
+                } else if (length >= 60) {
+                    counter.classList.add('warning');
+                    counter.classList.remove('error');
+                } else {
+                    counter.classList.remove('warning', 'error');
+                }
+            });
+        } else {
+            console.warn(`No se encontró ${item.id} o ${item.counter}`);
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', configurarContadores);
+
+    // Ejecutar al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+        actualizarProcesosCargados();
+        configurarContadores();
+    });
+        
+        // Login functionality
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (in real app would be server-side validation)
+            if(username === 'admin' && password === 'admin123') {
+                // Smooth transition to main page
+                document.getElementById('login-page').classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-500');
+                setTimeout(() => {
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('main-page').classList.remove('hidden');
+                    document.getElementById('main-page').classList.add('opacity-0');
+                    setTimeout(() => {
+                        document.getElementById('main-page').classList.remove('opacity-0');
+                    }, 50);
+                }, 300);
+            } else {
+                alert('Credenciales incorrectas. Intente con usuario: admin y contraseña: admin123');
+            }
+        });
+        
+        // Tab functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Show the selected tab content
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+
+        // Menu navigation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all items
+                document.querySelectorAll('.menu-item').forEach(i => {
+                    i.classList.remove('menu-item-active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('menu-item-active');
+                
+                // Hide all section content
+                document.querySelectorAll('.section-content').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show the selected section
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.remove('hidden');
+                
+                // Si es la sección de búsqueda o carga de procesos, actualizar la lista
+                if (sectionId === 'search-process' || sectionId === 'process-load') {
+                    cargarTodosLosTramites();
+                    if (sectionId === 'process-load') {
+                        actualizarProcesosCargados();
+                    }
+                }
+            });
+        });
+        
+        // User menu dropdown
+        document.getElementById('user-menu').addEventListener('click', function() {
+            document.getElementById('user-dropdown').classList.toggle('hidden');
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Resetear formularios
+            document.getElementById('login-form').reset();
+            // Limpiar datos sensibles
+            document.getElementById('password').value = '';
+            // Mostrar página de login
+            e.preventDefault();
+            document.getElementById('main-page').classList.add('opacity-0', 'transition', 'duration-300');
+            setTimeout(() => {
+                document.getElementById('main-page').classList.add('hidden');
+                document.getElementById('login-page').classList.remove('hidden');
+                document.getElementById('login-page').classList.remove('opacity-0');
+                document.getElementById('user-dropdown').classList.add('hidden');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                // Resetear transición
+                setTimeout(() => {
+                    document.getElementById('main-page').classList.remove('opacity-0', 'transition', 'duration-300');
+                }, 350);
+            }, 250);
+        });
+
+        // Generar ID de trámite
+        function generarIdTramite(tipo) {
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const year = new Date().getFullYear();
+            
+            const prefix = {
+                'new-auth': `${randomNum}/${year}/AL/AU`,
+                'renovation': `${randomNum}/${year}/AL/RN`,
+                'water-transfer': `${randomNum}/${year}/AL/T`
+            }[tipo];
+            
+            return prefix;
+        }
+        // Actualizar reportes recientes
+        function actualizarReportesRecientes() {
+    const tbody = document.getElementById('recent-tramites-body');
+    tbody.innerHTML = '';
+    
+    // Ordenar trámites por fecha (más reciente primero)
+    const tramitesOrdenados = [...tramites].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+    
+    // Tomar los últimos 5 trámites
+    const recentTramites = tramitesOrdenados.slice(0, 10);
+    
+    if (recentTramites.length === 0) {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td colspan="5" class="px-6 py-4 text-center text-gray-500">
+                No hay trámites recientes
+            </td>
+        `;
+        tbody.appendChild(row);
+        return;
+    }
+    
+    recentTramites.forEach(tramite => {
+        const row = document.createElement('tr');
+        row.classList.add('hover:bg-gray-50'); // Efecto hover
+        
+        row.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                    <div class="text-sm font-medium text-gray-900">${tramite.id}</div>
+                </div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-900">${getTipoNombre(tramite.tipo)}</div>
+                ${tramite.subtipo ? `<div class="text-sm text-gray-500">${tramite.subtipo}</div>` : ''}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-900">${tramite.solicitante || 'No especificado'}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-gray-900">${formatDate(tramite.fecha)}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getEstadoClass(tramite.estado)}">
+                    ${tramite.estado}
+                </span>
+            </td>
+        `;
+        
+        tbody.appendChild(row);
+    });
+}
+
+// Funciones auxiliares (mantener las existentes)
+function getTipoNombre(tipo) {
+    const tipos = {
+        'new-auth': 'Autorización Nueva',
+        'renovation': 'Renovación',
+        'water-transfer': 'Transferencia'
+    };
+    return tipos[tipo] || tipo;
+}
+
+function getEstadoClass(estado) {
+    const clases = {
+        'Pendiente': 'bg-yellow-100 text-yellow-800',
+        'En revisión': 'bg-blue-100 text-blue-800',
+        'Aprobado': 'bg-green-100 text-green-800',
+        'Rechazado': 'bg-red-100 text-red-800'
+    };
+    return clases[estado] || 'bg-gray-100 text-gray-800';
+}
+
+        // Cargar todos los trámites en la sección de búsqueda
+        function cargarTodosLosTramites() {
+    const tbody = document.getElementById('all-tramites-body');
+    tbody.innerHTML = '';
+    
+    if (tramites.length === 0) {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td colspan="6" class="px-6 py-4 text-center text-gray-500">
+                No hay trámites registrados
+            </td>
+        `;
+        tbody.appendChild(row);
+        return;
+    }
+    
+    // Ordenar por fecha (más reciente primero)
+    const tramitesOrdenados = [...tramites].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+    
+    tramitesOrdenados.forEach(tramite => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span class="font-medium">${tramite.id}</span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span>${getTipoNombre(tramite.tipo)}</span>
+                ${tramite.subtipo ? `<span class="text-gray-500 text-sm">(${tramite.subtipo})</span>` : ''}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span>${tramite.solicitante || 'No especificado'}</span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span>${formatDate(tramite.fecha)}</span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+                <span class="px-2 py-1 text-xs ${getEstadoClass(tramite.estado)} rounded-full">
+                    ${tramite.estado}
+                </span>
+            </td>
+            <td class="px-6 py-4">
+                <span class="text-gray-600">${tramite.observaciones || 'Sin observaciones'}</span>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+        // Resto de funciones auxiliares (sin cambios)
+        function getTipoNombre(tipo) {
+            const tipos = {
+                'new-auth': 'Autorización Nueva',
+                'renovation': 'Renovación',
+                'water-transfer': 'Transferencia'
+            };
+            return tipos[tipo] || tipo;
+        }
+
+        function getEstadoClass(estado) {
+            const clases = {
+                'Pendiente': 'bg-blue-100 text-blue-800',
+                'En revisión': 'bg-yellow-100 text-yellow-800',
+                'Aprobado': 'bg-green-100 text-green-800',
+                'Rechazado': 'bg-red-100 text-red-800'
+            };
+            return clases[estado] || 'bg-gray-100 text-gray-800';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES');
+        }
+
+        // Función para limpiar formularios (actualizada)
+        function limpiarFormulario(section) {
+            // Limpiar checkboxes
+            document.querySelectorAll(`#${section} input[type="checkbox"]`).forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Limpiar otros campos según la sección
+            if (section === 'new-auth') {
+                document.getElementById('new-auth-observations').value = '';
+                document.getElementById('new-auth-char-counter').textContent = '0/75';
+                document.getElementById('new-auth-status').value = 'Pendiente';
+                document.getElementById('new-auth-date').value = '';
+                document.getElementById('new-auth-solicitante').value = '';
+                document.getElementById('tramite-id').value = generarIdTramite('new-auth');
+            } else if (section === 'renovation') {
+                document.getElementById('renovation-observations').value = '';
+                document.getElementById('renovation-char-counter').textContent = '0/75';
+                document.getElementById('original-auth-id').value = '';
+                document.getElementById('renovation-status').value = 'Pendiente';
+                document.getElementById('renovation-date').value = '';
+                document.getElementById('renovation-solicitante').value = '';
+                document.getElementById('renovation-id').value = generarIdTramite('renovation');
+            } else if (section === 'water-transfer') {
+                document.getElementById('transfer-observations').value = '';
+                document.getElementById('transfer-char-counter').textContent = '0/75';
+                document.getElementById('original-transfer-id').value = '';
+                document.getElementById('transfer-status').value = 'Pendiente';
+                document.getElementById('transfer-date').value = '';
+                document.getElementById('transfer-solicitante').value = '';
+                document.getElementById('transfer-id').value = generarIdTramite('water-transfer');
+            } else if (section === 'process-load') {
+                document.getElementById('process-id').value = '';
+                document.getElementById('process-date').value = new Date().toISOString().split('T')[0];
+                document.getElementById('process-status').value = 'Pendiente';
+                document.getElementById('process-type').value = 'new-auth';
+                document.getElementById('process-observations').value = '';
+                document.getElementById('solicitante-carga').value = '';
+                document.getElementById('process-char-counter').textContent = '0/75';
+            }
+        }
+
+
+
+       //Guardadr Autorizacion
+ // Función para dar formato dd/mm/yyyy sin problemas de zona horaria
+
+function formatDateLocal(fechaStr) {
+    const [yyyy, mm, dd] = fechaStr.split("-");
+    return `${mm}/${dd}/${yyyy}`;
+}
+function guardarAutorizacion() {
+    const tipo = 'new-auth';
+
+    // Obtener el ID ya generado
+    const idField = document.getElementById('tramite-id');
+    const idGenerado = idField?.value;
+    if (!idGenerado) {
+        alert('Error: No se ha generado un ID de trámite.');
+        return;
+    }
+
+    // Validar fecha
+    const fechaInput = document.getElementById('new-auth-date').value;
+    if (!fechaInput) {
+        alert('Por favor seleccione una fecha de solicitud');
+        return;
+    }
+    const fechaFormateada = formatDateLocal(fechaInput);
+
+    // Validar solicitante
+    const solicitanteInput = document.getElementById('new-auth-solicitante');
+    const solicitante = solicitanteInput.value.trim();
+    if (!solicitante) {
+        alert('Por favor ingrese el nombre del solicitante');
+        solicitanteInput.focus();
+        return;
+    }
+
+    // Obtener estado y observaciones
+    const estado = document.getElementById('new-auth-status').value;
+    const observaciones = document.getElementById('new-auth-observations').value.trim();
+
+    // Obtener requisitos seleccionados
+    const requisitos = [];
+    document.querySelectorAll('#new-auth input[type="checkbox"]:checked').forEach(check => {
+        requisitos.push(check.nextElementSibling.textContent.trim());
+    });
+
+    // Obtener subtipo desde pestaña activa
+    let subtipo = 'No especificado';
+    const tabActiva = document.querySelector('.tab-button.active')?.getAttribute('data-tab');
+    switch (tabActiva) {
+        case 'human-consumption': subtipo = 'Consumo Humano'; break;
+        case 'watering': subtipo = 'Riego'; break;
+        case 'animal-watering': subtipo = 'Abrevadero'; break;
+        case 'works': subtipo = 'Obras'; break;
+    }
+
+    // Verificar si el ID ya existe
+    if (tramites.some(t => t.id === idGenerado)) {
+        alert('Error: Ya existe un trámite con este ID. Se generará uno nuevo.');
+        document.getElementById('tramite-id').value = generarIdTramite('new-auth');
+        return;
+    }
+
+    // Crear objeto trámite
+    const tramite = {
+        id: idGenerado,
+        tipo,
+        subtipo,
+        fecha: fechaFormateada,
+        estado,
+        observaciones,
+        solicitante,
+        requisitos
+    };
+
+    // Guardar y regenerar ID para el próximo
+    tramites.push(tramite);
+    localStorage.setItem('tramites', JSON.stringify(tramites));
+    document.getElementById('tramite-id').value = generarIdTramite('new-auth');
+
+    alert('Autorización guardada exitosamente!');
+    actualizarReportesRecientes();
+    cargarTodosLosTramites();
+    limpiarFormulario('new-auth');
+    document.querySelector('.menu-item[data-section="dashboard"]').click();
+}
+
+
+
+
+
+        // Guardar renovación
+
+
+
+
+function formatDateLocal(fechaStr) {
+    const [yyyy, mm, dd] = fechaStr.split("-");
+    return `${mm}/${dd}/${yyyy}`;
+}
+
+//Renovacion
+function guardarRenovacion() {
+    const tipo = 'renovation';
+
+    // Obtener ID generado
+    const idField = document.getElementById('renovation-id');
+    const idGenerado = idField?.value;
+    if (!idGenerado) {
+        alert('Error: No se ha generado un ID de renovación.');
+        return;
+    }
+
+    // Validar fecha
+    const fechaInput = document.getElementById('renovation-date').value;
+    if (!fechaInput) {
+        alert('Por favor seleccione una fecha de solicitud');
+        return;
+    }
+    const fechaFormateada = formatDateLocal(fechaInput);
+
+    // Validar campos obligatorios
+    const estado = document.getElementById('renovation-status').value;
+    const observaciones = document.getElementById('renovation-observations').value.trim();
+    const originalId = document.getElementById('original-auth-id').value.trim();
+    const solicitante = document.getElementById('renovation-solicitante').value.trim();
+
+    if (!originalId) {
+        alert('Por favor ingrese el ID de la autorización original');
+        document.getElementById('original-auth-id').focus();
+        return;
+    }
+
+    if (!solicitante) {
+        alert('Por favor ingrese el nombre del solicitante');
+        document.getElementById('renovation-solicitante').focus();
+        return;
+    }
+
+    // Verificar requisitos
+    const requisitos = [];
+    document.querySelectorAll('#renovation input[type="checkbox"]:checked').forEach(check => {
+        requisitos.push(check.nextElementSibling.textContent.trim());
+    });
+
+    // Verificar si el ID ya existe
+    if (tramites.some(t => t.id === idGenerado)) {
+        alert('Error: Ya existe un trámite con este ID. Se generará uno nuevo.');
+        document.getElementById('renovation-id').value = generarIdTramite('renovation');
+        return;
+    }
+
+    // Crear objeto trámite
+    const tramite = {
+        id: idGenerado,
+        tipo,
+        fecha: fechaFormateada,
+        estado,
+        observaciones,
+        solicitante,
+        requisitos,
+        originalId
+    };
+
+    // Guardar y regenerar ID
+    tramites.push(tramite);
+    localStorage.setItem('tramites', JSON.stringify(tramites));
+    document.getElementById('renovation-id').value = generarIdTramite('renovation');
+
+    alert('Renovación guardada exitosamente!');
+    actualizarReportesRecientes();
+    cargarTodosLosTramites();
+    limpiarFormulario('renovation');
+    document.querySelector('.menu-item[data-section="dashboard"]').click();
+}
+//Transferencia 
+
+function guardarTransferencia() {
+    const tipo = 'water-transfer';
+
+    // Obtener ID generado
+    const idField = document.getElementById('transfer-id');
+    const idGenerado = idField?.value;
+    if (!idGenerado) {
+        alert('Error: No se ha generado un ID de transferencia.');
+        return;
+    }
+
+    // Validar fecha
+    const fechaInput = document.getElementById('transfer-date').value;
+    if (!fechaInput) {
+        alert('Por favor seleccione una fecha de solicitud');
+        return;
+    }
+    const fechaFormateada = formatDateLocal(fechaInput);
+
+    // Validar campos obligatorios
+    const estado = document.getElementById('transfer-status').value;
+    const observaciones = document.getElementById('transfer-observations').value.trim();
+    const originalId = document.getElementById('original-transfer-id').value.trim();
+    const solicitante = document.getElementById('transfer-solicitante').value.trim();
+
+    if (!originalId) {
+        alert('Por favor ingrese el ID de la autorización original');
+        document.getElementById('original-transfer-id').focus();
+        return;
+    }
+
+    if (!solicitante) {
+        alert('Por favor ingrese el nombre del solicitante');
+        document.getElementById('transfer-solicitante').focus();
+        return;
+    }
+
+    // Verificar requisitos
+    const requisitos = [];
+    document.querySelectorAll('#water-transfer input[type="checkbox"]:checked').forEach(check => {
+        requisitos.push(check.nextElementSibling.textContent.trim());
+    });
+
+    // Verificar si el ID ya existe
+    if (tramites.some(t => t.id === idGenerado)) {
+        alert('Error: Ya existe un trámite con este ID. Se generará uno nuevo.');
+        document.getElementById('transfer-id').value = generarIdTramite('water-transfer');
+        return;
+    }
+
+    // Crear objeto trámite
+    const tramite = {
+        id: idGenerado,
+        tipo,
+        fecha: fechaFormateada,
+        estado,
+        observaciones,
+        solicitante,
+        requisitos,
+        originalId
+    };
+
+    // Guardar y regenerar ID
+    tramites.push(tramite);
+    localStorage.setItem('tramites', JSON.stringify(tramites));
+    document.getElementById('transfer-id').value = generarIdTramite('water-transfer');
+
+    alert('Transferencia guardada exitosamente!');
+    actualizarReportesRecientes();
+    cargarTodosLosTramites();
+    limpiarFormulario('water-transfer');
+    document.querySelector('.menu-item[data-section="dashboard"]').click();
+}
+
+function guardarProcesoManual() {
+    const id = document.getElementById("process-id").value.trim();
+    const solicitanteInput = document.getElementById("solicitante-carga");
+    const solicitante = solicitanteInput ? solicitanteInput.value.trim() : "";
+
+    const fechaInput = document.getElementById("process-date").value;
+    const estado = document.getElementById("process-status").value;
+    const tipo = document.getElementById("process-type").value;
+    const observaciones = document.getElementById("process-observations").value.trim();
+
+    // Validaciones
+    if (!id) {
+        alert("Ingrese un ID para el trámite");
+        return;
+    }
+
+    if (!solicitante) {
+        alert("El nombre del solicitante no puede estar vacío");
+        if (solicitanteInput) solicitanteInput.focus();
+        return;
+    }
+
+    if (!fechaInput) {
+        alert("Seleccione una fecha de solicitud");
+        return;
+    }
+
+    if (tramites.some(t => t.id === id)) {
+        alert("Ya existe un trámite con este ID");
+        return;
+    }
+
+    // Formatear la fecha a formato local (dd/mm/yyyy)
+    const fechaFormateada = formatDateLocal(fechaInput);
+
+    // Crear el objeto del trámite
+    const tramite = {
+        id,
+        solicitante,
+        fecha: fechaFormateada,
+        estado,
+        tipo,
+        observaciones,
+        manual: true
+    };
+
+    // Guardar el trámite
+    tramites.push(tramite);
+    localStorage.setItem("tramites", JSON.stringify(tramites));
+
+    alert("¡Proceso guardado exitosamente!");
+
+    // Actualizar interfaces
+    if (typeof actualizarReportesRecientes === "function") actualizarReportesRecientes();
+    if (typeof cargarTodosLosTramites === "function") cargarTodosLosTramites();
+    actualizarReportesRecientes();
+    cargarTodosLosTramites();
+    limpiarFormulario("process-load");
+}
+
+
+
+
+      
+
+        // Buscar proceso
+   function buscarProceso() {
+    const input = document.getElementById('search-id');
+    const searchId = input.value.trim();
+
+    if (!searchId) {
+        alert('Por favor ingrese un ID de proceso');
+        return;
+    }
+
+    const tramite = tramites.find(t => t.id === searchId);
+    if (!tramite) {
+        alert('No se encontró un proceso con el ID proporcionado');
+        document.getElementById('search-results').classList.add('hidden');
+        return;
+    }
+
+    // Mostrar resultados
+    document.getElementById('result-id').textContent = tramite.id;
+    document.getElementById('result-solicitante').textContent = tramite.solicitante || 'Desconocido';
+    document.getElementById('result-type').textContent = `${getTipoNombre(tramite.tipo)} ${tramite.manual ? '(Manual)' : ''}`;
+    document.getElementById('result-date').textContent = formatDate(tramite.fecha);
+    document.getElementById('result-status').textContent = tramite.estado;
+    document.getElementById('result-observations').textContent = tramite.observaciones || 'Sin observaciones';
+
+    // Configurar formulario de edición
+    document.getElementById('edit-status').value = tramite.estado;
+    document.getElementById('edit-observations').value = tramite.observaciones || '';
+    document.getElementById('edit-char-counter').textContent = `${tramite.observaciones?.length || 0}/75`;
+
+    // Guardar ID del trámite actual
+    currentTramiteId = tramite.id;
+
+    // Mostrar sección de resultados
+    document.getElementById('search-results').classList.remove('hidden');
+
+    // 🔽 Limpiar campo de búsqueda después de mostrar resultados
+    input.value = '';
+}
+
+
+        // Actualizar proceso
+  function actualizarProceso() {
+    const nuevoEstado = document.getElementById('edit-status').value;
+    const nuevasObservaciones = document.getElementById('edit-observations').value;
+    const charCounter = document.getElementById('edit-char-counter');
+
+    // Actualiza contador de caracteres
+    charCounter.textContent = `${nuevasObservaciones.length}/75`;
+
+    if (!currentTramiteId) {
+        alert('Error: No hay proceso seleccionado.');
+        return;
+    }
+
+    // Buscar el trámite
+    const tramite = tramites.find(t => t.id === currentTramiteId);
+    if (!tramite) {
+        alert('Error: No se encontró el trámite.');
+        return;
+    }
+
+    // Actualizar campos
+    tramite.estado = nuevoEstado;
+    tramite.observaciones = nuevasObservaciones;
+
+    // Guardar en localStorage
+    localStorage.setItem('tramites', JSON.stringify(tramites));
+
+    // Mostrar mensaje
+    alert('Registro actualizado correctamente.');
+
+    // Recargar listas
+    cargarTodosLosTramites();
+    actualizarReportesRecientes();
+
+     // Ocultar resultados
+  document.getElementById('search-results').classList.add('hidden');
+
+  // Mostrar mensaje
+  alert("Cambios realizados. Ingrese un nuevo ID para continuar.");
+}
+
+
+
+    </script>
+</body>
+</html>
